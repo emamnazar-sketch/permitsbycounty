@@ -150,3 +150,4 @@ Site live at permitsbycounty.com. Live county reports: Cook County, Illinois (Ci
 - How far back do building permit records go — and what if the work is too old to show up? — https://permitsbycounty.com/blog/how-far-back-do-building-permit-records-go/
 - How do I read a building permit record — what does each field actually tell me? — https://permitsbycounty.com/blog/how-to-read-a-building-permit-record/
 - When do I need to record a notice of commencement in Florida? — https://permitsbycounty.com/blog/notice-of-commencement-florida-permit/
+- What extra permits and rules apply if my project is in a flood zone? — https://permitsbycounty.com/blog/building-permit-flood-zone-requirements/
