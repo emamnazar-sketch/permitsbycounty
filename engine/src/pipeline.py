@@ -415,8 +415,23 @@ def main():
         expected = reg["qa_thresholds"].get("backfill_expected_volume_12mo")
         if expected:
             tol = reg["qa_thresholds"].get("backfill_volume_tolerance", 0.25)
-            base_ok = expected * (1 - tol) <= manifest["total_rows"] <= expected * (1 + tol)
-            report["gate4_volume"]["baseline"] = {"expected": expected, "tolerance": tol,
+            # The registry baseline is a 12-month volume, but the pull window
+            # grows past 12 months as a county ages (the window runs from the
+            # onboarding --since date to today). Scale the baseline by the
+            # window length so the comparison stays like-with-like; an
+            # unscaled baseline false-HELD Cook at +25.2% when its true
+            # overage was +7.9% (Amam-approved fix, 2026-12-15).
+            try:
+                window_days = (pull_date - datetime.strptime(
+                    args.since, "%Y-%m-%d").date()).days
+            except ValueError:
+                window_days = 0
+            scaled = expected * (window_days / 365.25) if window_days > 0 else expected
+            base_ok = scaled * (1 - tol) <= manifest["total_rows"] <= scaled * (1 + tol)
+            report["gate4_volume"]["baseline"] = {"expected": expected,
+                                                  "window_days": window_days,
+                                                  "scaled_expected": round(scaled),
+                                                  "tolerance": tol,
                                                   "verdict": "PASS" if base_ok else "HELD"}
     report["gate4_volume"]["verdict"] = "PASS" if (count_ok and base_ok) else "HELD"
 
